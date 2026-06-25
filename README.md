@@ -77,6 +77,25 @@ Escenarios incluidos:
 
 - Comprador encuentra un producto existente.
 - Comprador compra un producto existente.
+- Comprador filtra auriculares, guarda StudioPods Ultra en favoritos y compra dos unidades con recogida en tienda.
+
+## Reto Tecnico 1
+
+La solucion agrega el flujo completo solicitado:
+
+- Filtro por categoria y rango de precio.
+- Ordenamiento por precio descendente.
+- Gestion de favoritos.
+- Apertura del detalle y seleccion de cantidad.
+- Validacion del producto, cantidad y subtotal en carrito.
+- Checkout con `Recoger en Tienda`.
+- Confirmacion del producto, cantidad y envio gratis.
+
+La evidencia del uso responsable de IA se encuentra en:
+
+```text
+docs/evidencia-ia.md
+```
 
 ## Trabajo Para Estudiantes
 
