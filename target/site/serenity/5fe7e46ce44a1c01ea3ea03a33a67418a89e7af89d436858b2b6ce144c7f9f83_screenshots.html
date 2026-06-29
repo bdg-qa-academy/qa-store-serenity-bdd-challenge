@@ -1,0 +1,490 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">QA Store - Serenity BDD Challenge Base</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="0cd89a20e933b9add09ea3ffc84287aa97c20ae1b8b74ea9b630ad3529d5fdbd.html">Compra Productos</a></span>
+                > <span class="truncate-60"><a
+                    href="5fe7e46ce44a1c01ea3ea03a33a67418a89e7af89d436858b2b6ce144c7f9f83.html">Comprador filtra auriculares, guarda un favorito y compra dos unidades </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-06-2026 13:03</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Compra Desde Catálogo Filtrado Y Favoritos </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como comprador de QA Store<br />
+Quiero filtrar productos, guardar favoritos y comprar unidades especificas<br />
+Para validar una experiencia completa de descubrimiento y compra
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="c68fd6639ab29c4b0ac02a78bc39f4e22557bcaa40ef14c903ac0e584626edfe.html">1 To 2 Minutes
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Comprador filtra auriculares, guarda un favorito y compra dos unidades
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="8246c66836a9e49806a27fc1daf1905102ca13517a92051b1301cc4831f5a350.png" title=" Given Carlos ha iniciado sesion en QA Store" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8246c66836a9e49806a27fc1daf1905102ca13517a92051b1301cc4831f5a350.png" title=" Abrir QA Store" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8246c66836a9e49806a27fc1daf1905102ca13517a92051b1301cc4831f5a350.png" title=" Limpiar datos previos de la tienda" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8246c66836a9e49806a27fc1daf1905102ca13517a92051b1301cc4831f5a350.png" title=" Verificar que la pagina de login esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3c8a01b26f54c00be86d343a27ccd92d4125fbbc3016686c0f5f59c03e363c29.png" title=" Iniciar sesion con credenciales validas" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3c8a01b26f54c00be86d343a27ccd92d4125fbbc3016686c0f5f59c03e363c29.png" title=" Verificar que el catalogo esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="061045bd443934961488c660c0707a9de042dd33c3515ac8f7e00d1c064bd333.png" title=" Leer el nombre del usuario visible en el header" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="061045bd443934961488c660c0707a9de042dd33c3515ac8f7e00d1c064bd333.png" title=" Given Carlos ha iniciado sesion en QA Store (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1cb58319e85c326e3febb9afff496473d258f058fb63f290985702391b28ca15.png" title=" When filtra por categor&iacute;a &quot;Auriculares&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1cb58319e85c326e3febb9afff496473d258f058fb63f290985702391b28ca15.png" title=" Filtrar el catalogo por categoria" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1cb58319e85c326e3febb9afff496473d258f058fb63f290985702391b28ca15.png" title=" When filtra por categor&iacute;a &quot;Auriculares&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce830d374fb53edb1bb107e21936e54975e4991716ff65190ba59e9441b568a6.png" title=" And define el rango de precio entre &quot;100&quot; y &quot;300&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce830d374fb53edb1bb107e21936e54975e4991716ff65190ba59e9441b568a6.png" title=" Definir el rango de precio del catalogo" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce830d374fb53edb1bb107e21936e54975e4991716ff65190ba59e9441b568a6.png" title=" And define el rango de precio entre &quot;100&quot; y &quot;300&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="f1f925b92977a0028f6153ebd688dc6bf5c37c8b13b3bd7fd61b0950d900b774.png" title=" And ordena los resultados por &quot;Precio: Mayor a Menor&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="f1f925b92977a0028f6153ebd688dc6bf5c37c8b13b3bd7fd61b0950d900b774.png" title=" Ordenar los resultados del catalogo" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="f1f925b92977a0028f6153ebd688dc6bf5c37c8b13b3bd7fd61b0950d900b774.png" title=" And ordena los resultados por &quot;Precio: Mayor a Menor&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="725fa47007d0c71e1f9d6c3042b7fa53ed83636105e35f830d20264cf4074868.png" title=" Then debe ver 3 productos disponibles" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="725fa47007d0c71e1f9d6c3042b7fa53ed83636105e35f830d20264cf4074868.png" title=" Contar las tarjetas visibles" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="725fa47007d0c71e1f9d6c3042b7fa53ed83636105e35f830d20264cf4074868.png" title=" Then debe ver 3 productos disponibles (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="725fa47007d0c71e1f9d6c3042b7fa53ed83636105e35f830d20264cf4074868.png" title=" And el primer resultado debe ser &quot;StudioPods Ultra&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="725fa47007d0c71e1f9d6c3042b7fa53ed83636105e35f830d20264cf4074868.png" title=" Leer el nombre del primer producto visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="725fa47007d0c71e1f9d6c3042b7fa53ed83636105e35f830d20264cf4074868.png" title=" And el primer resultado debe ser &quot;StudioPods Ultra&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="978e82c3b0e2950c06f9c1c26277a9a033743fcc22058ec10e564408f4bd12ff.png" title=" When agrega &quot;StudioPods Ultra&quot; a favoritos" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="978e82c3b0e2950c06f9c1c26277a9a033743fcc22058ec10e564408f4bd12ff.png" title=" Agregar el producto visible a favoritos" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="978e82c3b0e2950c06f9c1c26277a9a033743fcc22058ec10e564408f4bd12ff.png" title=" When agrega &quot;StudioPods Ultra&quot; a favoritos (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9eb19c832f7aabc5db8ea49da5ec8e4e1dc9d4be2f46c89786fc65e3d1ab5bf0.png" title=" And abre su lista de favoritos" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9eb19c832f7aabc5db8ea49da5ec8e4e1dc9d4be2f46c89786fc65e3d1ab5bf0.png" title=" Abrir la lista de favoritos desde el encabezado" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9eb19c832f7aabc5db8ea49da5ec8e4e1dc9d4be2f46c89786fc65e3d1ab5bf0.png" title=" And abre su lista de favoritos (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9eb19c832f7aabc5db8ea49da5ec8e4e1dc9d4be2f46c89786fc65e3d1ab5bf0.png" title=" Then debe ver &quot;StudioPods Ultra&quot; en favoritos" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9eb19c832f7aabc5db8ea49da5ec8e4e1dc9d4be2f46c89786fc65e3d1ab5bf0.png" title=" Verificar que la lista de favoritos esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9eb19c832f7aabc5db8ea49da5ec8e4e1dc9d4be2f46c89786fc65e3d1ab5bf0.png" title=" Verificar que el producto esta en favoritos" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9eb19c832f7aabc5db8ea49da5ec8e4e1dc9d4be2f46c89786fc65e3d1ab5bf0.png" title=" Then debe ver &quot;StudioPods Ultra&quot; en favoritos (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="6cfbe618b4711dda079f174f1a1e479f0b8af7bc5ff5b9a68228b7a65e7d156b.png" title=" When abre el detalle de &quot;StudioPods Ultra&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="6cfbe618b4711dda079f174f1a1e479f0b8af7bc5ff5b9a68228b7a65e7d156b.png" title=" Abrir el detalle de un producto desde favoritos" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="6cfbe618b4711dda079f174f1a1e479f0b8af7bc5ff5b9a68228b7a65e7d156b.png" title=" Verificar que el detalle del producto esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="6cfbe618b4711dda079f174f1a1e479f0b8af7bc5ff5b9a68228b7a65e7d156b.png" title=" Leer el nombre del producto en el detalle" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="6cfbe618b4711dda079f174f1a1e479f0b8af7bc5ff5b9a68228b7a65e7d156b.png" title=" When abre el detalle de &quot;StudioPods Ultra&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2f531d19e0ff5da67ccdb630fb7c37ccf7b39a1c482dded2a762bafd9dbc8619.png" title=" And selecciona la cantidad &quot;2&quot; unidades del producto" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2f531d19e0ff5da67ccdb630fb7c37ccf7b39a1c482dded2a762bafd9dbc8619.png" title=" Definir la cantidad de unidades del producto" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2f531d19e0ff5da67ccdb630fb7c37ccf7b39a1c482dded2a762bafd9dbc8619.png" title=" And selecciona la cantidad &quot;2&quot; unidades del producto (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a043fadc8be4016278efca27aecb4b2fc02a664b3e6a35ddbef8f492236db505.png" title=" And agrega el producto al carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a043fadc8be4016278efca27aecb4b2fc02a664b3e6a35ddbef8f492236db505.png" title=" Agregar el producto al carrito desde el detalle" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" Abrir el carrito desde el encabezado" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" And agrega el producto al carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" Then debe ver &quot;StudioPods Ultra&quot; con cantidad &quot;2&quot; en el carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" Verificar que el carrito esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" Verificar que el producto esta en el carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" Leer la cantidad de un producto en el carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" Then debe ver &quot;StudioPods Ultra&quot; con cantidad &quot;2&quot; en el carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" And el subtotal del carrito debe ser &quot;499.98&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" Leer el subtotal del carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d567f51a64e2f5f52b4c0e4ad6200660d62b2beafc6674f690e7b3044487392a.png" title=" And el subtotal del carrito debe ser &quot;499.98&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4ef630f11f750134ceaae87bbcc0b7bb57c3e5b13d52a91a9b9b18cf55150699.png" title=" When completa el checkout seleccionado &quot;Recoger en Tienda&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4ef630f11f750134ceaae87bbcc0b7bb57c3e5b13d52a91a9b9b18cf55150699.png" title=" Ir al checkout" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4ef630f11f750134ceaae87bbcc0b7bb57c3e5b13d52a91a9b9b18cf55150699.png" title=" Verificar que el checkout esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d443c3f532740e68b00794e7d3cb680f1c78df5da5ef43184fff4cd79b436d10.png" title=" Completar datos personales y direccion de envio" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="df14f4b6bc04cf58edd8b328e678c029a822dde04def80566d1f6eabedeab5d9.png" title=" Continuar al metodo de envio" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="618bbdeb7c45c1bb67915e628a21bc9c361b855c4ab02cfd547236cd45c1d839.png" title=" Seleccionar el metodo de envio" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="377e9f7cf4da79a9e07f61e653d1dc8b8e686d4574cf80efdffe0d6ac6cb3bd8.png" title=" Continuar a revision del pedido" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="60dce65eefe367e24ec01fdc8dcb5f16ca9fdadc8828320a4bd655395f1e8898.png" title=" Verificar que la revision del pedido esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Confirmar pedido" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" When completa el checkout seleccionado &quot;Recoger en Tienda&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Then debe ver la confirmacion del pedido" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Verificar que la confirmacion esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Leer titulo de confirmacion" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Leer numero de orden" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Leer correo confirmado" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Then debe ver la confirmacion del pedido (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" And la confirmacion debe incluir &quot;StudioPods Ultra&quot; con cantidad &quot;2&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Leer producto confirmado" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Leer cantidad confirmada del producto" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" And la confirmacion debe incluir &quot;StudioPods Ultra&quot; con cantidad &quot;2&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" And el env&iacute;o confirmado debe ser &quot;Gratis&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" Leer costo de envio confirmado" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="29511f7e78c5e14b17dce5135b1b4471b9b208b1dda8f3314554cbb9c0849208.png" title=" And el envío confirmado debe ser "Gratis" (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.3</span>
+</div>
+</body>
+</html>
