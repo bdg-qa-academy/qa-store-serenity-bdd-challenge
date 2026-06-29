@@ -38,4 +38,5 @@ public class LoginPage extends PageObject {
         $(PASSWORD).type(password);
         $(LOGIN_BUTTON).click();
     }
+
 }
