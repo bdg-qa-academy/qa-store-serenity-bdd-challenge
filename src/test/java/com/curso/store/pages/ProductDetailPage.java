@@ -3,8 +3,6 @@ package com.curso.store.pages;
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.core.pages.PageObject;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
 
 public class ProductDetailPage extends PageObject {
 
@@ -28,7 +26,7 @@ public class ProductDetailPage extends PageObject {
 
     @Step("Definir la cantidad de unidades del producto")
     public void setQuantity(int targetQuantity) {
-        int currentQuantity = Integer.parseInt($(QUANTITY_INPUT).getAttribute("value"));
+        int currentQuantity = Integer.parseInt($(QUANTITY_INPUT).getDomProperty("value"));
         int delta = targetQuantity - currentQuantity;
 
         for (int i = 0; i < delta; i++) {

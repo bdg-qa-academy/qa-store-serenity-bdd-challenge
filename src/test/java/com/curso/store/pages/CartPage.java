@@ -41,7 +41,7 @@ public class CartPage extends PageObject {
 
     @Step("Leer la cantidad de un producto en el carrito")
     public String quantityOf(String productName) {
-        return $(cartItemByName(productName)).find(QUANTITY_INPUT_IN_ITEM).getAttribute("value");
+        return $(cartItemByName(productName)).find(QUANTITY_INPUT_IN_ITEM).getDomProperty("value");
     }
 
     @Step("Ir al checkout")
