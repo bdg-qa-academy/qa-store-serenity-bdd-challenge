@@ -4,6 +4,7 @@ import net.serenitybdd.annotations.Step;
 import net.serenitybdd.core.pages.PageObject;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
 
 public class CatalogPage extends PageObject {
 
@@ -12,6 +13,13 @@ public class CatalogPage extends PageObject {
     private static final By SEARCH_INPUT = By.cssSelector("[data-test='input-search']");
     private static final By RESULTS_COUNT = By.cssSelector("[data-test='results-count']");
     private static final By PRODUCT_CARDS = By.cssSelector("[data-test='product-card']");
+    private static final By PRICE_MIN = By.cssSelector("[data-test='input-price-min']");
+    private static final By PRICE_MAX = By.cssSelector("[data-test='input-price-max']");
+    private static final By APPLY_FILTERS = By.cssSelector("[data-test='btn-apply-filters']");
+    private static final By CLEAR_FILTERS = By.cssSelector("[data-test='btn-clear-filters']");
+    private static final By SORT_SELECT = By.cssSelector("[data-test='select-sort']");
+    private static final By NAV_WISHLIST = By.cssSelector("[data-test='nav-wishlist']");
+    private static final By PRODUCT_NAMES = By.cssSelector("[data-test='product-card'] [data-test='product-name']");
 
     private By productCardByName(String productName) {
         return By.xpath(
@@ -33,6 +41,25 @@ public class CatalogPage extends PageObject {
                 "//div[@data-test='product-card']" +
                 "[.//*[@data-test='product-name' and normalize-space()=" + xpathLiteral(productName) + "]]" +
                 "//*[@data-test='btn-add-to-cart']"
+        );
+    }
+
+    private By categoryCheckboxById(String categoryId) {
+        return By.cssSelector("[data-test='checkbox-cat-" + categoryId + "']");
+    }
+
+    private By wishlistToggleByProductName(String productName) {
+        return By.xpath(
+                "//div[@data-test='product-card']" +
+                "[.//*[@data-test='product-name' and normalize-space()=" + xpathLiteral(productName) + "]]" +
+                "//*[@data-test='btn-wishlist-toggle']"
+        );
+    }
+
+    private By productNameLinkByName(String productName) {
+        return By.xpath(
+                "//div[@data-test='product-card']" +
+                "//*[@data-test='product-name' and normalize-space()=" + xpathLiteral(productName) + "]"
         );
     }
 
@@ -81,6 +108,62 @@ public class CatalogPage extends PageObject {
     @Step("Abrir el carrito desde el encabezado")
     public void openCart() {
         $("[data-test='nav-cart']").click();
+    }
+
+    @Step("Filtrar por la categoria {0}")
+    public void filterByCategory(String categoryId) {
+        var checkbox = $(categoryCheckboxById(categoryId));
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+    }
+
+    @Step("Definir rango de precio entre {0} y {1}")
+    public void setPriceRange(String min, String max) {
+        $(PRICE_MIN).clear();
+        $(PRICE_MIN).type(min);
+        $(PRICE_MAX).clear();
+        $(PRICE_MAX).type(max);
+    }
+
+    @Step("Aplicar filtros del catalogo")
+    public void applyFilters() {
+        $(APPLY_FILTERS).click();
+    }
+
+    @Step("Limpiar filtros del catalogo")
+    public void clearFilters() {
+        $(CLEAR_FILTERS).click();
+    }
+
+    @Step("Ordenar resultados por {0}")
+    public void sortBy(String optionValue) {
+        getDriver().findElement(SORT_SELECT);
+        new org.openqa.selenium.support.ui.Select(
+                getDriver().findElement(SORT_SELECT)
+        ).selectByValue(optionValue);
+    }
+
+    @Step("Leer el primer producto visible en el catalogo")
+    public String firstVisibleProductName() {
+        return findAll(PRODUCT_NAMES).get(0).getText();
+    }
+
+    @Step("Marcar el producto como favorito desde el catalogo")
+    public void addProductToWishlist(String productName) {
+        $(wishlistToggleByProductName(productName)).click();
+    }
+
+    @Step("Abrir la lista de favoritos desde la navegacion")
+    public void openWishlist() {
+        $(NAV_WISHLIST).click();
+    }
+
+    @Step("Abrir el detalle del producto desde la tarjeta")
+    public void openProductDetail(String productName) {
+        var element = $(productNameLinkByName(productName));
+        new Actions(getDriver()).scrollToElement(element.getWrappedElement()).perform();
+        element.click();
     }
 
     private String xpathLiteral(String value) {

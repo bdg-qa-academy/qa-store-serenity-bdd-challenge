@@ -155,4 +155,35 @@ public class BusquedaProductosStepDefinitions {
                 .as("La confirmacion debe listar el producto comprado")
                 .contains(productName);
     }
+
+    // ---------- Bonus: usuario bloqueado ----------
+
+    @Given("el usuario bloqueado intenta ingresar a QA Store")
+    public void elUsuarioBloqueadoIntentaIngresarAQaStore() {
+        loginPage.openLoginPage();
+        loginPage.clearStoreData();
+
+        assertThat(loginPage.isDisplayed())
+                .as("La pagina de login debe estar visible antes de autenticar")
+                .isTrue();
+    }
+
+    @When("inicia sesion con credenciales validas pero cuenta bloqueada")
+    public void iniciaSesionConCredencialesValidasPeroCuentaBloqueada() {
+        loginPage.loginAs("bloqueado", "bloqueado123");
+    }
+
+    @Then("la app no permite el acceso y muestra el indicador de error")
+    public void laAppNoPermiteAccesoYMuestraIndicadorDeError() {
+        // Ver nota de bug en busqueda_productos.feature.
+        // La app marca el contenedor de error como visible pero el texto
+        // queda vacio por un bug en index.html (lee result.message en lugar
+        // de result.error). Validamos el comportamiento observable.
+        assertThat(loginPage.isLoginErrorVisible())
+                .as("El indicador de error del login debe ser visible cuando la cuenta esta bloqueada")
+                .isTrue();
+        assertThat(loginPage.isStillOnLoginPage())
+                .as("El usuario no debe ser redirigido al catalogo cuando la cuenta esta bloqueada")
+                .isTrue();
+    }
 }

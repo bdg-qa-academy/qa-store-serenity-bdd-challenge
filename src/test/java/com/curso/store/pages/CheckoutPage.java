@@ -20,6 +20,13 @@ public class CheckoutPage extends PageObject {
     private static final By STEP_3_PANEL = By.cssSelector("[data-test='step-3-panel']");
     private static final By REVIEW_ITEM_NAME = By.cssSelector("[data-test='review-item-name']");
     private static final By CONFIRM_ORDER = By.cssSelector("[data-test='btn-confirm-order']");
+    private static final By SHIPPING_PICKUP = By.cssSelector("[data-test='shipping-pickup']");
+    private static final By SHIPPING_STANDARD = By.cssSelector("[data-test='shipping-standard']");
+    private static final By SHIPPING_EXPRESS = By.cssSelector("[data-test='shipping-express']");
+    private static final By REVIEW_SHIPPING_METHOD = By.cssSelector("[data-test='review-shipping-method']");
+    private static final By REVIEW_SHIPPING_PRICE = By.cssSelector("[data-test='review-shipping-price']");
+    private static final By REVIEW_SUBTOTAL = By.cssSelector("[data-test='review-subtotal']");
+    private static final By REVIEW_TOTAL = By.cssSelector("[data-test='review-total']");
 
     @Step("Verificar que el checkout esta visible")
     public boolean isDisplayed() {
@@ -65,5 +72,40 @@ public class CheckoutPage extends PageObject {
                 button
         );
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", button);
+    }
+
+    @Step("Seleccionar metodo de envio: Recoger en Tienda")
+    public void selectPickupShipping() {
+        $(SHIPPING_PICKUP).click();
+    }
+
+    @Step("Seleccionar metodo de envio Estandar")
+    public void selectStandardShipping() {
+        $(SHIPPING_STANDARD).click();
+    }
+
+    @Step("Seleccionar metodo de envio Express")
+    public void selectExpressShipping() {
+        $(SHIPPING_EXPRESS).click();
+    }
+
+    @Step("Leer el metodo de envio mostrado en la revision")
+    public String reviewedShippingMethod() {
+        return $(REVIEW_SHIPPING_METHOD).getText();
+    }
+
+    @Step("Leer el costo de envio mostrado en la revision")
+    public String reviewedShippingPrice() {
+        return $(REVIEW_SHIPPING_PRICE).getText();
+    }
+
+    @Step("Leer el subtotal de la revision")
+    public String reviewedSubtotal() {
+        return $(REVIEW_SUBTOTAL).getText();
+    }
+
+    @Step("Leer el total de la revision")
+    public String reviewedTotal() {
+        return $(REVIEW_TOTAL).getText();
     }
 }
