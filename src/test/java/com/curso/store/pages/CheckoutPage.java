@@ -57,6 +57,16 @@ public class CheckoutPage extends PageObject {
         return $(REVIEW_ITEM_NAME).getText();
     }
 
+    @Step("Seleccionar metodo de envio {0}")
+    public void selectShipping(String method) {
+        String dataTest = switch (method) {
+            case "Recoger en Tienda" -> "shipping-pickup";
+            case "Envio Express"     -> "shipping-express";
+            default                  -> "shipping-standard";
+        };
+        $("[data-test='" + dataTest + "']").click();
+    }
+
     @Step("Confirmar pedido")
     public void confirmOrder() {
         var button = $(CONFIRM_ORDER);

@@ -36,4 +36,22 @@ public class CartPage extends PageObject {
     public void proceedToCheckout() {
         $(CHECKOUT_BUTTON).click();
     }
+
+    @Step("Leer la cantidad del producto en el carrito")
+    public String itemQuantity(String productName) {
+        return $(quantityInputForProduct(productName)).getValue();
+    }
+
+    @Step("Leer el subtotal del carrito")
+    public String subtotal() {
+        return $("[data-test='cart-subtotal']").getText();
+    }
+
+    private By quantityInputForProduct(String productName) {
+        return By.xpath(
+                "//*[@data-test='cart-item']" +
+                "[.//*[@data-test='cart-item-name' and normalize-space()='" + productName + "']]" +
+                "//*[@data-test='input-qty']"
+        );
+    }
 }

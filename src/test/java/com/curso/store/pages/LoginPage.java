@@ -38,4 +38,9 @@ public class LoginPage extends PageObject {
         $(PASSWORD).type(password);
         $(LOGIN_BUTTON).click();
     }
+
+    @Step("Leer el mensaje de error en el login")
+    public String loginErrorMessage() {
+        return $("[data-test='login-error']").waitUntilVisible().getText();
+    }
 }
