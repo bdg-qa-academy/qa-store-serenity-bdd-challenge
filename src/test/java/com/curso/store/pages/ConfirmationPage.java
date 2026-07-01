@@ -36,4 +36,9 @@ public class ConfirmationPage extends PageObject {
     public String confirmedEmail() {
         return $(CONFIRMATION_EMAIL).getText();
     }
+
+    @Step("Leer el costo de envio confirmado")
+    public String confirmedShipping() {
+        return $("[data-test='confirmation-shipping']").getText();
+    }
 }

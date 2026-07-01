@@ -1,0 +1,319 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">QA Store - Serenity BDD Challenge Base</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="85eb41aaea2904b51ac4285fbecf51f6b885c89063ab22798c7f68ab42c94ea2.html">Busqueda Productos</a></span>
+                > <span class="truncate-60"><a
+                    href="e9330cf10ba5593fba04a06a7308dce619a7685952729e8dcbcb3b86b0f93583.html">Comprador encuentra un producto existente </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 01-07-2026 09:57</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Busqueda De Productos En Catalogo </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como comprador de QA Store<br />
+Quiero buscar productos por nombre<br />
+Para encontrar rapidamente el producto que deseo comprar
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="6c5512236937b92cd7a296b24edb966c2bd94be46b8910f8b129a42d6150eb25.html">1 To 10 Seconds
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Comprador encuentra un producto existente
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="3817134ffee115c01826635b032713bf569b0701477d10bacc2246def4efb395.png" title=" Given Carlos ha iniciado sesion en QA Store" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3817134ffee115c01826635b032713bf569b0701477d10bacc2246def4efb395.png" title=" Abrir QA Store" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3817134ffee115c01826635b032713bf569b0701477d10bacc2246def4efb395.png" title=" Limpiar datos previos de la tienda" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3817134ffee115c01826635b032713bf569b0701477d10bacc2246def4efb395.png" title=" Verificar que la pagina de login esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="bb54b0ab996cd15d7ffed03a6f34f0808be4cc84b9a422dc0f55f5e0e8492f61.png" title=" Iniciar sesion con credenciales validas" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="bb54b0ab996cd15d7ffed03a6f34f0808be4cc84b9a422dc0f55f5e0e8492f61.png" title=" Verificar que el catalogo esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1ee7d522b84bdb7c426c272a8679d729bd4d1893010262b767ba5132f8fbaa46.png" title=" Leer el nombre del usuario visible en el header" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1ee7d522b84bdb7c426c272a8679d729bd4d1893010262b767ba5132f8fbaa46.png" title=" Given Carlos ha iniciado sesion en QA Store (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50b80decd7faa71e4209fe4ed50dbde11637edbfa361ddc6915f4ee32af1d239.png" title=" When busca el producto &quot;UltraBook Pro X1&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50b80decd7faa71e4209fe4ed50dbde11637edbfa361ddc6915f4ee32af1d239.png" title=" Buscar producto por nombre" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50b80decd7faa71e4209fe4ed50dbde11637edbfa361ddc6915f4ee32af1d239.png" title=" When busca el producto &quot;UltraBook Pro X1&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50b80decd7faa71e4209fe4ed50dbde11637edbfa361ddc6915f4ee32af1d239.png" title=" Then debe ver un unico resultado para &quot;UltraBook Pro X1&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50b80decd7faa71e4209fe4ed50dbde11637edbfa361ddc6915f4ee32af1d239.png" title=" Leer el resumen de resultados" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ef1b02b540ca7a0ea2748fe28d17f2bf250d20b6a4f6f56a8aac6e413fe40111.png" title=" Contar las tarjetas visibles" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cdefc3fc977696ad34e4dc6a011f8d08b1915411af12566a37ddb3466e017d46.png" title=" Verificar que el producto buscado esta visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cdefc3fc977696ad34e4dc6a011f8d08b1915411af12566a37ddb3466e017d46.png" title=" Then debe ver un unico resultado para &quot;UltraBook Pro X1&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cdefc3fc977696ad34e4dc6a011f8d08b1915411af12566a37ddb3466e017d46.png" title=" And debe visualizar el precio &quot;1,299.99&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cdefc3fc977696ad34e4dc6a011f8d08b1915411af12566a37ddb3466e017d46.png" title=" Leer el precio del producto buscado" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cdefc3fc977696ad34e4dc6a011f8d08b1915411af12566a37ddb3466e017d46.png" title=" And debe visualizar el precio "1,299.99" (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.3</span>
+</div>
+</body>
+</html>
