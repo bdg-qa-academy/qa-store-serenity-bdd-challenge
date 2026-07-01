@@ -20,6 +20,10 @@ public class CheckoutPage extends PageObject {
     private static final By STEP_3_PANEL = By.cssSelector("[data-test='step-3-panel']");
     private static final By REVIEW_ITEM_NAME = By.cssSelector("[data-test='review-item-name']");
     private static final By CONFIRM_ORDER = By.cssSelector("[data-test='btn-confirm-order']");
+    private static final By RADIO_STANDARD_SHIPPING = By.cssSelector("[data-test='radio-standard']");
+    private static final By RADIO_EXPRESS_SHIPPING = By.cssSelector("[data-test='radio-express']");
+    private static final By RADIO_PICKUP_SHIPPING = By.cssSelector("[data-test='radio-pickup']");
+
 
     @Step("Verificar que el checkout esta visible")
     public boolean isDisplayed() {
@@ -47,6 +51,24 @@ public class CheckoutPage extends PageObject {
         $(NEXT_STEP_3).click();
     }
 
+    @Step("Seleccionar el metodo de envio")
+    public void selectShippingMethod(String visibleLabel) {
+        $(shippingRadioFor(visibleLabel)).click();
+    }
+ 
+    private By shippingRadioFor(String visibleLabel) {
+        switch (visibleLabel) {
+            case "Envío Estándar":
+                return RADIO_STANDARD_SHIPPING;
+            case "Envío Express":
+                return RADIO_EXPRESS_SHIPPING;
+            case "Recoger en Tienda":
+                return RADIO_PICKUP_SHIPPING;
+            default:
+                throw new IllegalArgumentException("Metodo de envio no soportado: " + visibleLabel);
+        }
+    }
+
     @Step("Verificar que la revision del pedido esta visible")
     public boolean reviewIsDisplayed() {
         return $(STEP_3_PANEL).isVisible();
@@ -66,4 +88,5 @@ public class CheckoutPage extends PageObject {
         );
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", button);
     }
+
 }
