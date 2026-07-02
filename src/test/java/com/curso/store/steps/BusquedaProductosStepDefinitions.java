@@ -5,6 +5,8 @@ import com.curso.store.pages.CartPage;
 import com.curso.store.pages.CheckoutPage;
 import com.curso.store.pages.ConfirmationPage;
 import com.curso.store.pages.LoginPage;
+import com.curso.store.pages.ProductDetailPage;
+import com.curso.store.pages.WishlistPage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -15,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class BusquedaProductosStepDefinitions {
 
     private String searchedProduct;
+    private String selectedProduct;
 
     @Steps
     LoginPage loginPage;
@@ -30,6 +33,12 @@ public class BusquedaProductosStepDefinitions {
 
     @Steps
     ConfirmationPage confirmationPage;
+
+    @Steps
+    WishlistPage wishlistPage;
+
+    @Steps
+    ProductDetailPage productDetailPage;
 
     @Given("Carlos ha iniciado sesion en QA Store")
     public void carlosHaIniciadoSesionEnQaStore() {
@@ -154,5 +163,165 @@ public class BusquedaProductosStepDefinitions {
         assertThat(confirmationPage.confirmedProductName())
                 .as("La confirmacion debe listar el producto comprado")
                 .contains(productName);
+    }
+
+    @When("filtra la categoria {string}")
+    public void filtraLaCategoria(String categoryName) {
+        catalogPage.filterByCategory(categoryName);
+    }
+
+    @When("define el rango de precio entre {string} y {string}")
+    public void defineElRangoDePrecioEntre(String minPrice, String maxPrice) {
+        catalogPage.definePriceRange(minPrice, maxPrice);
+    }
+
+    @When("ordena los resultados por precio de mayor a menor")
+    public void ordenaLosResultadosPorPrecioDeMayorAMenor() {
+        catalogPage.sortByPriceDescending();
+    }
+
+    @Then("debe ver {int} productos disponibles")
+    public void debeVerProductosDisponibles(int expectedProducts) {
+        assertThat(catalogPage.resultsSummary())
+                .as("El resumen de catalogo debe reflejar los productos filtrados")
+                .contains("Mostrando " + expectedProducts);
+
+        assertThat(catalogPage.visibleProductCount())
+                .as("La grilla debe mostrar la cantidad esperada de productos")
+                .isEqualTo(expectedProducts);
+    }
+
+    @Then("el primer resultado debe ser {string}")
+    public void elPrimerResultadoDebeSer(String productName) {
+        selectedProduct = productName;
+
+        assertThat(catalogPage.firstVisibleProductName())
+                .as("El ordenamiento descendente por precio debe dejar primero el producto esperado")
+                .isEqualTo(productName);
+
+        assertThat(catalogPage.priceOf(productName))
+                .as("El precio del primer resultado debe corresponder a StudioPods Ultra")
+                .contains("249.99");
+    }
+
+    @When("agrega {string} a favoritos")
+    public void agregaAFavoritos(String productName) {
+        selectedProduct = productName;
+
+        assertThat(catalogPage.isProductVisible(productName))
+                .as("El producto debe estar visible antes de marcarlo como favorito")
+                .isTrue();
+
+        catalogPage.addProductToWishlist(productName);
+    }
+
+    @When("abre su lista de favoritos")
+    public void abreSuListaDeFavoritos() {
+        catalogPage.openWishlist();
+    }
+
+    @Then("debe ver {string} en favoritos")
+    public void debeVerEnFavoritos(String productName) {
+        assertThat(wishlistPage.isDisplayed())
+                .as("La pagina de favoritos debe estar visible")
+                .isTrue();
+
+        assertThat(wishlistPage.hasProduct(productName))
+                .as("La lista de favoritos debe contener el producto marcado")
+                .isTrue();
+    }
+
+    @When("abre el detalle de {string}")
+    public void abreElDetalleDe(String productName) {
+        selectedProduct = productName;
+        catalogPage.openProductDetail(productName);
+
+        assertThat(productDetailPage.isDisplayed())
+                .as("El detalle del producto debe estar visible")
+                .isTrue();
+
+        assertThat(productDetailPage.productName())
+                .as("El detalle debe corresponder al producto seleccionado")
+                .isEqualTo(productName);
+    }
+
+    @When("selecciona {int} unidades del producto")
+    public void seleccionaUnidadesDelProducto(int quantity) {
+        productDetailPage.selectQuantity(quantity);
+    }
+
+    @When("agrega el producto al carrito")
+    public void agregaElProductoAlCarritoDesdeDetalle() {
+        productDetailPage.addToCart();
+        catalogPage.openCart();
+    }
+
+    @Then("debe ver {string} con cantidad {int} en el carrito")
+    public void debeVerConCantidadEnElCarrito(String productName, int expectedQuantity) {
+        assertThat(cartPage.isDisplayed())
+                .as("La pagina del carrito debe estar visible")
+                .isTrue();
+
+        assertThat(cartPage.hasProduct(productName))
+                .as("El carrito debe contener el producto agregado desde detalle")
+                .isTrue();
+
+        assertThat(cartPage.quantityOf(productName))
+                .as("La cantidad en carrito debe ser la seleccionada en detalle")
+                .isEqualTo(String.valueOf(expectedQuantity));
+    }
+
+    @Then("el subtotal del carrito debe ser {string}")
+    public void elSubtotalDelCarritoDebeSer(String expectedSubtotal) {
+        assertThat(cartPage.subtotalOf(selectedProduct))
+                .as("El subtotal de linea debe calcular precio por cantidad")
+                .contains(expectedSubtotal);
+
+        assertThat(cartPage.subtotal())
+                .as("El subtotal general debe coincidir con el producto comprado")
+                .contains(expectedSubtotal);
+    }
+
+    @When("completa el checkout seleccionando {string}")
+    public void completaElCheckoutSeleccionando(String shippingMethod) {
+        cartPage.proceedToCheckout();
+
+        assertThat(checkoutPage.isDisplayed())
+                .as("El checkout debe estar visible")
+                .isTrue();
+
+        checkoutPage.fillCustomerInformation();
+        checkoutPage.continueToShipping();
+
+        if ("Recoger en Tienda".equals(shippingMethod)) {
+            checkoutPage.selectPickupShipping();
+        }
+
+        checkoutPage.continueToReview();
+
+        assertThat(checkoutPage.reviewIsDisplayed())
+                .as("La revision del pedido debe estar visible antes de confirmar")
+                .isTrue();
+
+        assertThat(checkoutPage.reviewedProductName())
+                .as("La revision del pedido debe mostrar el producto comprado")
+                .contains(selectedProduct);
+
+        assertThat(checkoutPage.reviewedShippingMethod())
+                .as("La revision debe mostrar el metodo de envio elegido")
+                .contains(shippingMethod);
+
+        assertThat(checkoutPage.reviewedShippingPrice())
+                .as("El metodo Recoger en Tienda debe tener envio gratis")
+                .contains("Gratis");
+
+        checkoutPage.confirmOrder();
+    }
+
+    @Then("el envio confirmado debe ser {string}")
+    public void elEnvioConfirmadoDebeSer(String expectedShipping) {
+        assertThat(confirmationPage.confirmedShipping())
+                .as("La confirmacion debe mostrar el costo de envio esperado")
+                .contains(expectedShipping);
     }
 }
