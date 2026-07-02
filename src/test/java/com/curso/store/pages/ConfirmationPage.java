@@ -11,6 +11,7 @@ public class ConfirmationPage extends PageObject {
     private static final By ORDER_NUMBER = By.cssSelector("[data-test='order-number']");
     private static final By CONFIRMATION_ITEM_NAME = By.cssSelector("[data-test='confirmation-item-name']");
     private static final By CONFIRMATION_EMAIL = By.cssSelector("[data-test='confirmation-email']");
+    private static final By CONFIRMATION_SHIPPING = By.cssSelector("[data-test='confirmation-shipping']");
 
     @Step("Verificar que la confirmacion esta visible")
     public boolean isDisplayed() {
@@ -35,5 +36,10 @@ public class ConfirmationPage extends PageObject {
     @Step("Leer correo confirmado")
     public String confirmedEmail() {
         return $(CONFIRMATION_EMAIL).getText();
+    }
+
+    @Step("Leer metodo de envio confirmado")
+    public String confirmedShipping() {
+        return $(CONFIRMATION_SHIPPING).getText();
     }
 }
