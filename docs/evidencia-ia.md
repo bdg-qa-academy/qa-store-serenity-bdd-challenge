@@ -79,3 +79,30 @@ mvn clean verify
 [INFO] BUILD SUCCESS
 ```
 
+---
+
+### Prompt 4 - Evidencia visual (capturas del reto nuevo)
+
+**Prompt enviado:**
+> El reporte no muestra capturas del flujo nuevo (favoritos, detalle, checkout con pickup). Valida que se estén generando y que sobrevivan a la agregación de Serenity.
+
+**Diagnóstico obtenido (aceptado):**
+- Ambos runners compartían el mismo JVM y sobrescribían los `.json` de outcomes de Serenity: cuando el segundo Suite arrancaba, sus escenarios *Skipped* (los que no matcheaban su tag) machacaban los outcomes *Success* del primer runner. Resultado: solo quedaba 1 JSON en `target/site/serenity/`.
+- Además, `FILTER_TAGS_PROPERTY_NAME` filtra despues de descubrir; Cucumber igual reporta los no-tageados como *Skipped* y Serenity los serializa.
+
+**Lo que se corrigió:**
+- Se volvió a `FEATURES_PROPERTY_NAME` en cada runner (`busqueda_productos.feature` y `compra_catalogo_favoritos.feature`), evitando que un Suite descubra los escenarios del otro.
+- En `pom.xml` se configuró `maven-failsafe-plugin` con `<forkCount>1</forkCount>` + `<reuseForks>false</reuseForks>` para que cada runner corra en su propio JVM y no herede la configuración `cucumber.features` del anterior.
+- Se conservaron las etiquetas `@busqueda` / `@compra_favoritos` en los features como conveniencia (ejecucion selectiva desde CLI con `-Dcucumber.filter.tags=@compra_favoritos`), aunque ya no se usan para aislar los runners.
+
+**Resultado:**
+```
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- BusquedaProductosTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- CompraCatalogoFavoritosTest
+[INFO]   - Results: 3 tests | 3 passed | 0 failed | 0 errors
+```
+Reporte Serenity con capturas por escenario:
+- `Comprador encuentra un producto existente` → 15 capturas.
+- `Comprador compra un producto existente` → 33 capturas.
+- `Comprador filtra auriculares, guarda un favorito y compra dos unidades` → **58 capturas** (filtro, precio, orden, favoritos, detalle con selector +/-, carrito con 2 unidades, checkout pickup, confirmación con envío Gratis).
+
