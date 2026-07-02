@@ -20,6 +20,8 @@ public class CheckoutPage extends PageObject {
     private static final By STEP_3_PANEL = By.cssSelector("[data-test='step-3-panel']");
     private static final By REVIEW_ITEM_NAME = By.cssSelector("[data-test='review-item-name']");
     private static final By CONFIRM_ORDER = By.cssSelector("[data-test='btn-confirm-order']");
+    private static final By PICKUP_OPTION = By.cssSelector("[data-test='shipping-pickup']");
+    private static final By PICKUP_RADIO = By.cssSelector("[data-test='radio-pickup']");
 
     @Step("Verificar que el checkout esta visible")
     public boolean isDisplayed() {
@@ -39,12 +41,31 @@ public class CheckoutPage extends PageObject {
 
     @Step("Continuar al metodo de envio")
     public void continueToShipping() {
-        $(NEXT_STEP_2).click();
+        var button = $(NEXT_STEP_2);
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block: 'center'});", button);
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", button);
+    }
+
+    @Step("Seleccionar recogida en tienda si esta disponible")
+    public void selectPickup() {
+        var option = $(PICKUP_OPTION);
+        if (option.isPresent() && option.isVisible()) {
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block: 'center'});", option);
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", option);
+        }
+
+        var radio = $(PICKUP_RADIO);
+        if (radio.isPresent() && radio.isVisible() && !radio.isSelected()) {
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block: 'center'});", radio);
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", radio);
+        }
     }
 
     @Step("Continuar a revision del pedido")
     public void continueToReview() {
-        $(NEXT_STEP_3).click();
+        var button = $(NEXT_STEP_3);
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block: 'center'});", button);
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", button);
     }
 
     @Step("Verificar que la revision del pedido esta visible")
