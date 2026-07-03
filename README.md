@@ -88,3 +88,71 @@ git checkout -b reto/nombre-apellido
 
 El reto tecnico especifico sera entregado por el instructor. La entrega se revisara mediante Pull Request.
 
+
+
+---
+
+## Reto Técnico 1 Implementado
+
+Se agregó el feature obligatorio:
+
+```text
+src/test/resources/features/compra_catalogo_favoritos.feature
+```
+
+El escenario automatiza el flujo completo solicitado:
+
+```text
+login -> catálogo -> filtro por categoría -> rango de precio -> ordenamiento -> favoritos -> detalle -> cantidad -> carrito -> checkout -> confirmación
+```
+
+Validaciones principales:
+
+- Categoría `Auriculares`.
+- Rango de precio entre `100` y `300`.
+- `3` productos disponibles después de aplicar filtros.
+- Primer resultado al ordenar por precio descendente: `StudioPods Ultra`.
+- Producto agregado y visible en favoritos.
+- Detalle de producto abierto correctamente.
+- Cantidad seleccionada: `2` unidades.
+- Subtotal esperado en carrito: `499.98`.
+- Método de envío: `Recoger en Tienda`.
+- Envío confirmado: `Gratis`.
+
+## Estructura Agregada o Extendida
+
+```text
+src/test/java/com/curso/store/pages/WishlistPage.java
+src/test/java/com/curso/store/pages/ProductDetailPage.java
+src/test/java/com/curso/store/pages/CatalogPage.java
+src/test/java/com/curso/store/pages/CartPage.java
+src/test/java/com/curso/store/pages/CheckoutPage.java
+src/test/java/com/curso/store/pages/ConfirmationPage.java
+src/test/java/com/curso/store/steps/BusquedaProductosStepDefinitions.java
+src/test/resources/features/compra_catalogo_favoritos.feature
+docs/uso-ia.md
+```
+
+## Ejecución Recomendada Del Reto
+
+```powershell
+mvn clean verify
+```
+
+Para ejecutar en modo headless:
+
+```powershell
+mvn clean verify -Dheadless.mode=true
+```
+
+Reporte esperado:
+
+```text
+target/site/serenity/index.html
+```
+
+Para versionar el reporte si `target/` está ignorado:
+
+```powershell
+git add -f target/site/serenity
+```
