@@ -21,6 +21,15 @@ public class CheckoutPage extends PageObject {
     private static final By REVIEW_ITEM_NAME = By.cssSelector("[data-test='review-item-name']");
     private static final By CONFIRM_ORDER = By.cssSelector("[data-test='btn-confirm-order']");
 
+    private By shippingOptionByLabel(String label) {
+        // Los metodos de envio usan data-test='shipping-standard' | 'shipping-express' | 'shipping-pickup'.
+        // Buscamos el <label> que contenga el texto visible del metodo (ej: "Recoger en Tienda").
+        return By.xpath(
+                "//label[starts-with(@data-test,'shipping-')]" +
+                "[.//*[normalize-space()=" + xpathLiteral(label) + "]]"
+        );
+    }
+
     @Step("Verificar que el checkout esta visible")
     public boolean isDisplayed() {
         return $(CHECKOUT_PAGE).isVisible();
@@ -40,6 +49,11 @@ public class CheckoutPage extends PageObject {
     @Step("Continuar al metodo de envio")
     public void continueToShipping() {
         $(NEXT_STEP_2).click();
+    }
+
+    @Step("Seleccionar metodo de envio")
+    public void selectShippingMethod(String shippingLabel) {
+        $(shippingOptionByLabel(shippingLabel)).click();
     }
 
     @Step("Continuar a revision del pedido")
@@ -65,5 +79,23 @@ public class CheckoutPage extends PageObject {
                 button
         );
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", button);
+    }
+
+    private String xpathLiteral(String value) {
+        if (!value.contains("'")) {
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            return "\"" + value + "\"";
+        }
+        String[] parts = value.split("'");
+        StringBuilder expression = new StringBuilder("concat(");
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                expression.append(", \"'\", ");
+            }
+            expression.append("'").append(parts[i]).append("'");
+        }
+        return expression.append(")").toString();
     }
 }

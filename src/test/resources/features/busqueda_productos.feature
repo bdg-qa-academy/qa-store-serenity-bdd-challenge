@@ -4,12 +4,14 @@ Feature: Busqueda de productos en catalogo
   Quiero buscar productos por nombre
   Para encontrar rapidamente el producto que deseo comprar
 
+  @busqueda
   Scenario: Comprador encuentra un producto existente
     Given Carlos ha iniciado sesion en QA Store
     When busca el producto "UltraBook Pro X1"
     Then debe ver un unico resultado para "UltraBook Pro X1"
     And debe visualizar el precio "1,299.99"
 
+  @busqueda
   Scenario: Comprador compra un producto existente
     Given Carlos ha iniciado sesion en QA Store
     When busca el producto "UltraBook Pro X1"

@@ -29,7 +29,10 @@ public class LoginPage extends PageObject {
 
     @Step("Limpiar datos previos de la tienda")
     public void clearStoreData() {
-        ((JavascriptExecutor) getDriver()).executeScript("localStorage.clear();");
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+        js.executeScript("try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}");
+        // Forzar recarga a la pagina de login para que la app re-lea el estado (ahora vacio)
+        getDriver().navigate().to(QA_STORE_URL);
     }
 
     @Step("Iniciar sesion con credenciales validas")
