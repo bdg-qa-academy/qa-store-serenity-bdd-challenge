@@ -1,0 +1,11 @@
+com\curso\store\runners\BusquedaProductosTest.class
+com\curso\store\pages\CatalogPage.class
+com\curso\store\pages\CheckoutPage.class
+com\curso\store\pages\LoginPage.class
+com\curso\store\pages\WishlistPage.class
+com\curso\store\steps\BusquedaProductosStepDefinitions.class
+com\curso\store\pages\CartPage.class
+com\curso\store\steps\CompraFavoritosStepDefinitions.class
+com\curso\store\pages\ConfirmationPage.class
+com\curso\store\pages\ProductDetailPage.class
+com\curso\store\runners\CompraCatalogoFavoritosTest.class

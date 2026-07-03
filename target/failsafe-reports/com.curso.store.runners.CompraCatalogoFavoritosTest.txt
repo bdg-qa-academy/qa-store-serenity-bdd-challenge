@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.curso.store.runners.CompraCatalogoFavoritosTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.53 s -- in com.curso.store.runners.CompraCatalogoFavoritosTest
