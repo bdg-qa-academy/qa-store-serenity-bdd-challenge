@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Compra desde catalogo filtrado y favoritos" skipped="0" tests="2" time="24.52" timestamp="2026-06-30 03:53:59"><testcase name="Comprador filtra auriculares, guarda un favorito y compra dos unidades"/><testcase name="Comprador elimina un producto del carrito antes de pagar"/></testsuite>
